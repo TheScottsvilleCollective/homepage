@@ -7,10 +7,10 @@
 </script>
 
 <Node class="ew-eyebrow" {path}>
-	<div class="inline-block bg-(--muted) px-2.5 py-1" use:reveal>
+	<div class="inline-block bg-(--main-color) px-2.5 py-1" use:reveal>
 		<TextProperty
 			tag="p"
-			class="body-sm text-xs font-bold text-(--accent) uppercase"
+			class="body-sm text-xs font-bold text-(--background) uppercase"
 			path={[...path, 'content']}
 			placeholder="Eyebrow"
 		/>

@@ -74,8 +74,8 @@ a lift on hover, can't end the hover that started them. -->
 		{@render link()}
 	{:else}
 		{@render face(
-			'ew-native-selection border-transparent bg-(--foreground) text-(--background)',
-			'group-hover/button:bg-[color-mix(in_srgb,var(--foreground),var(--background)_20%)] group-active/button:bg-[color-mix(in_srgb,var(--foreground),var(--background)_30%)]'
+			'ew-native-selection border-transparent bg-(--main-color) text-(--main-color-foreground)',
+			'group-hover/button:bg-[color-mix(in_srgb,var(--main-color),var(--main-color-foreground)_20%)] group-active/button:bg-[color-mix(in_srgb,var(--main-color),var(--main-color-foreground)_30%)]'
 		)}
 	{/if}
 </Node>

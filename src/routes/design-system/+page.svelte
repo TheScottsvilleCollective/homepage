@@ -173,7 +173,7 @@
 							<div class="bg-(--muted) px-3 py-2 body-sm">Muted surface</div>
 							<div class="flex flex-wrap gap-2">
 								<span
-									class="inline-flex min-h-9 items-center rounded-(--button-border-radius) border border-transparent bg-(--foreground) px-3 text-sm leading-5 text-(--background)"
+									class="inline-flex min-h-9 items-center rounded-(--button-border-radius) border border-transparent bg-(--main-color) px-3 text-sm leading-5 text-(--main-color-foreground)"
 									>Primary</span
 								>
 								<span
@@ -196,7 +196,7 @@
 							<div class="bg-(--muted) px-3 py-2 body-sm">Muted surface</div>
 							<div class="flex flex-wrap gap-2">
 								<span
-									class="inline-flex min-h-9 items-center rounded-(--button-border-radius) border border-transparent bg-(--foreground) px-3 text-sm leading-5 text-(--background)"
+									class="inline-flex min-h-9 items-center rounded-(--button-border-radius) border border-transparent bg-(--main-color) px-3 text-sm leading-5 text-(--main-color-foreground)"
 									>Primary</span
 								>
 								<span
@@ -219,7 +219,7 @@
 							<div class="bg-(--muted) px-3 py-2 body-sm">Muted surface</div>
 							<div class="flex flex-wrap gap-2">
 								<span
-									class="inline-flex min-h-9 items-center rounded-(--button-border-radius) border border-transparent bg-(--foreground) px-3 text-sm leading-5 text-(--background)"
+									class="inline-flex min-h-9 items-center rounded-(--button-border-radius) border border-transparent bg-(--main-color) px-3 text-sm leading-5 text-(--main-color-foreground)"
 									>Primary</span
 								>
 								<span
@@ -840,8 +840,8 @@
 			-->
 				<div id="type-eyebrow" class="space-y-3">
 					<p class="text-sm text-(--muted-foreground)">eyebrow</p>
-					<div class="inline-block bg-(--muted) px-2.5 py-1">
-						<p class="body-sm text-xs font-bold text-(--accent) uppercase">Visual builder</p>
+					<div class="inline-block bg-(--main-color) px-2.5 py-1">
+						<p class="body-sm text-xs font-bold text-(--background) uppercase">Visual builder</p>
 					</div>
 				</div>
 			</section>
@@ -1034,10 +1034,10 @@
 				<div class="grid gap-10 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4">
 					<div id="button-primary" class="min-w-0 space-y-4">
 						<h3 class="text-sm text-(--muted-foreground)">Primary</h3>
-						<!-- Main action in the foreground color. Mix in sRGB for visible feedback even with near-black fills; keep text opaque. -->
+						<!-- Main action in the main color. Mix in sRGB for visible feedback even with near-black fills; keep text opaque. -->
 						<button
 							type="button"
-							class="ew-native-selection inline-flex min-h-11 max-w-full min-w-11 items-center justify-center rounded-(--button-border-radius) border border-transparent bg-(--foreground) px-5 py-2 text-center text-base leading-6 font-normal wrap-anywhere text-(--background) transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--editing) enabled:cursor-pointer enabled:hover:bg-[color-mix(in_srgb,var(--foreground),var(--background)_20%)] enabled:active:bg-[color-mix(in_srgb,var(--foreground),var(--background)_30%)] disabled:cursor-default disabled:opacity-40"
+							class="ew-native-selection inline-flex min-h-11 max-w-full min-w-11 items-center justify-center rounded-(--button-border-radius) border border-transparent bg-(--main-color) px-5 py-2 text-center text-base leading-6 font-normal wrap-anywhere text-(--main-color-foreground) transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--editing) enabled:cursor-pointer enabled:hover:bg-[color-mix(in_srgb,var(--main-color),var(--main-color-foreground)_20%)] enabled:active:bg-[color-mix(in_srgb,var(--main-color),var(--main-color-foreground)_30%)] disabled:cursor-default disabled:opacity-40"
 						>
 							Continue
 						</button>
@@ -1104,10 +1104,10 @@
 				<div class="grid gap-10 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4">
 					<div id="button-primary-small" class="min-w-0 space-y-4">
 						<h3 class="text-sm text-(--muted-foreground)">Primary</h3>
-						<!-- Main action in the foreground color. Mix in sRGB for visible feedback even with near-black fills; keep text opaque. -->
+						<!-- Main action in the main color. Mix in sRGB for visible feedback even with near-black fills; keep text opaque. -->
 						<button
 							type="button"
-							class="ew-native-selection inline-flex min-h-9 max-w-full min-w-9 items-center justify-center rounded-(--button-border-radius) border border-transparent bg-(--foreground) px-4 py-1.5 text-center text-sm leading-5 font-normal wrap-anywhere text-(--background) transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--editing) enabled:cursor-pointer enabled:hover:bg-[color-mix(in_srgb,var(--foreground),var(--background)_20%)] enabled:active:bg-[color-mix(in_srgb,var(--foreground),var(--background)_30%)] disabled:cursor-default disabled:opacity-40"
+							class="ew-native-selection inline-flex min-h-9 max-w-full min-w-9 items-center justify-center rounded-(--button-border-radius) border border-transparent bg-(--main-color) px-4 py-1.5 text-center text-sm leading-5 font-normal wrap-anywhere text-(--main-color-foreground) transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--editing) enabled:cursor-pointer enabled:hover:bg-[color-mix(in_srgb,var(--main-color),var(--main-color-foreground)_20%)] enabled:active:bg-[color-mix(in_srgb,var(--main-color),var(--main-color-foreground)_30%)] disabled:cursor-default disabled:opacity-40"
 						>
 							Continue
 						</button>
@@ -1164,7 +1164,7 @@
 						<button
 							type="button"
 							disabled
-							class="ew-native-selection inline-flex min-h-11 max-w-full min-w-11 items-center justify-center rounded-(--button-border-radius) border border-transparent bg-(--foreground) px-5 py-2 text-center text-base leading-6 font-normal wrap-anywhere text-(--background) transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--editing) enabled:cursor-pointer enabled:hover:bg-[color-mix(in_srgb,var(--foreground),var(--background)_20%)] enabled:active:bg-[color-mix(in_srgb,var(--foreground),var(--background)_30%)] disabled:cursor-default disabled:opacity-40"
+							class="ew-native-selection inline-flex min-h-11 max-w-full min-w-11 items-center justify-center rounded-(--button-border-radius) border border-transparent bg-(--main-color) px-5 py-2 text-center text-base leading-6 font-normal wrap-anywhere text-(--main-color-foreground) transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--editing) enabled:cursor-pointer enabled:hover:bg-[color-mix(in_srgb,var(--main-color),var(--main-color-foreground)_20%)] enabled:active:bg-[color-mix(in_srgb,var(--main-color),var(--main-color-foreground)_30%)] disabled:cursor-default disabled:opacity-40"
 							>Continue</button
 						>
 					</div>
@@ -1182,7 +1182,7 @@
 						<button
 							type="button"
 							disabled
-							class="ew-native-selection inline-flex min-h-9 max-w-full min-w-9 items-center justify-center rounded-(--button-border-radius) border border-transparent bg-(--foreground) px-4 py-1.5 text-center text-sm leading-5 font-normal wrap-anywhere text-(--background) transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--editing) enabled:cursor-pointer enabled:hover:bg-[color-mix(in_srgb,var(--foreground),var(--background)_20%)] enabled:active:bg-[color-mix(in_srgb,var(--foreground),var(--background)_30%)] disabled:cursor-default disabled:opacity-40"
+							class="ew-native-selection inline-flex min-h-9 max-w-full min-w-9 items-center justify-center rounded-(--button-border-radius) border border-transparent bg-(--main-color) px-4 py-1.5 text-center text-sm leading-5 font-normal wrap-anywhere text-(--main-color-foreground) transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--editing) enabled:cursor-pointer enabled:hover:bg-[color-mix(in_srgb,var(--main-color),var(--main-color-foreground)_20%)] enabled:active:bg-[color-mix(in_srgb,var(--main-color),var(--main-color-foreground)_30%)] disabled:cursor-default disabled:opacity-40"
 							>Continue</button
 						>
 					</div>
@@ -1351,8 +1351,8 @@
 				<div class="grid items-start gap-5 sm:grid-cols-2 sm:gap-7 lg:max-w-5xl lg:grid-cols-3">
 					<div class="ew-muted-surface rounded-(--image-border-radius) px-6 py-8 sm:px-8 sm:py-10">
 						<div class="flex flex-col items-center gap-5 text-center text-balance sm:gap-7">
-							<div class="inline-block bg-(--muted) px-2.5 py-1">
-								<p class="body-sm text-xs font-bold text-(--accent) uppercase">Personal</p>
+							<div class="inline-block bg-(--main-color) px-2.5 py-1">
+								<p class="body-sm text-xs font-bold text-(--background) uppercase">Personal</p>
 							</div>
 							<h3 class="display-5">Make it your own</h3>
 							<p class="body-base">Start with the shared styles and adapt them to your site.</p>
@@ -1372,7 +1372,7 @@
 						</p>
 						<a
 							href="#buttons"
-							class="ew-native-selection inline-flex min-h-11 max-w-full min-w-11 items-center justify-center rounded-(--button-border-radius) border border-transparent bg-(--foreground) px-5 py-2 text-center text-base leading-6 font-normal wrap-anywhere text-(--background) transition-colors hover:bg-[color-mix(in_srgb,var(--foreground),var(--background)_20%)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--editing) active:bg-[color-mix(in_srgb,var(--foreground),var(--background)_30%)]"
+							class="ew-native-selection inline-flex min-h-11 max-w-full min-w-11 items-center justify-center rounded-(--button-border-radius) border border-transparent bg-(--main-color) px-5 py-2 text-center text-base leading-6 font-normal wrap-anywhere text-(--main-color-foreground) transition-colors hover:bg-[color-mix(in_srgb,var(--main-color),var(--main-color-foreground)_20%)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--editing) active:bg-[color-mix(in_srgb,var(--main-color),var(--main-color-foreground)_30%)]"
 							>Get started</a
 						>
 					</div>
@@ -1464,7 +1464,7 @@
 					>
 						<button
 							type="button"
-							class="ew-native-selection inline-flex min-h-9 max-w-full min-w-9 items-center justify-center rounded-(--button-border-radius) border border-transparent bg-(--foreground) px-4 py-1.5 text-center text-sm leading-5 font-normal wrap-anywhere text-(--background) transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--editing) enabled:cursor-pointer enabled:hover:bg-[color-mix(in_srgb,var(--foreground),var(--background)_20%)] enabled:active:bg-[color-mix(in_srgb,var(--foreground),var(--background)_30%)] disabled:cursor-default disabled:opacity-40"
+							class="ew-native-selection inline-flex min-h-9 max-w-full min-w-9 items-center justify-center rounded-(--button-border-radius) border border-transparent bg-(--main-color) px-4 py-1.5 text-center text-sm leading-5 font-normal wrap-anywhere text-(--main-color-foreground) transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--editing) enabled:cursor-pointer enabled:hover:bg-[color-mix(in_srgb,var(--main-color),var(--main-color-foreground)_20%)] enabled:active:bg-[color-mix(in_srgb,var(--main-color),var(--main-color-foreground)_30%)] disabled:cursor-default disabled:opacity-40"
 							>Try</button
 						>
 						<button

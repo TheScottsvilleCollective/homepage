@@ -101,6 +101,10 @@ Adjust the colors and fonts directly in `src/app.css`. Colors come in color sets
 	--accent: oklch(55.8% 0.185 282);
 	/* Text color used on the accent color. */
 	--accent-foreground: var(--background);
+	/* Main action color, such as for primary buttons: your choice, such as the foreground or a brand color. */
+	--main-color: oklch(55.8% 0.185 282);
+	/* Text color used on the main color. */
+	--main-color-foreground: var(--background);
 
 	/* Primary accent for active editing controls, carets, and selections. */
 	--editing: oklch(55.8% 0.185 282);

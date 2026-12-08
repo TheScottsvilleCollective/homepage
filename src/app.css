@@ -25,6 +25,78 @@
 }
 
 @font-face {
+	font-family: 'Rawline';
+	src: url('./fonts/rawline/rawline-500.woff2') format('woff2');
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Rawline';
+	src: url('./fonts/rawline/rawline-500i.woff2') format('woff2');
+	font-weight: 500;
+	font-style: italic;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Rawline';
+	src: url('./fonts/rawline/rawline-600.woff2') format('woff2');
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Rawline';
+	src: url('./fonts/rawline/rawline-600i.woff2') format('woff2');
+	font-weight: 600;
+	font-style: italic;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Rawline';
+	src: url('./fonts/rawline/rawline-700.woff2') format('woff2');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Rawline';
+	src: url('./fonts/rawline/rawline-700i.woff2') format('woff2');
+	font-weight: 700;
+	font-style: italic;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Rawline';
+	src: url('./fonts/rawline/rawline-800.woff2') format('woff2');
+	font-weight: 800;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Rawline';
+	src: url('./fonts/rawline/rawline-800i.woff2') format('woff2');
+	font-weight: 800;
+	font-style: italic;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Trocchi';
+	src: url('./fonts/trocchi/Trocchi-Regular.woff2') format('woff2');
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
 	font-family: 'Libertinos Serif Display';
 	src: url('./fonts/Libertinos-Serif-Display.woff2') format('woff2');
 	font-weight: 400;
@@ -55,12 +127,17 @@ another set, and everything inside follows its tokens. */
 	/* Text color for secondary or de-emphasized content. */
 	--muted-foreground: oklch(55% 0 0);
 	/* Accent for accented actions and highlights: your choice, such as the foreground or a brand color. */
-	--accent: oklch(55.8% 0.185 282);
+	--accent: oklch(86.17% 0.1643 94.64);
 	/* Text color used on the accent color. */
-	--accent-foreground: var(--background);
+	--accent-foreground: var(0% 0 0);
+
+	/* Main action color, such as for primary buttons: your choice, such as the foreground or a brand color. */
+	--main-color: oklch(39.1% 0.0508 225.51);
+	/* Text color used on the main color. */
+	--main-color-foreground: oklch(100% 0 0);
 
 	/* Primary accent for active editing controls, carets, and selections. */
-	--editing: oklch(55.8% 0.185 282);
+	--editing: oklch(39.1% 0.0508 225.51);
 	/* Low-opacity version of the editing accent for passive highlights. */
 	--editing-muted: oklch(from var(--editing) l c h / 0.1);
 	/* Foreground color for content displayed on the editing accent. */
@@ -75,27 +152,37 @@ white. Text on the accent and editing colors stays white, as in color set 1. */
 	--muted: oklch(100% 0 0);
 	--stroke: oklch(90% 0 0);
 	--muted-foreground: oklch(52% 0 0);
-	--accent: oklch(55.8% 0.185 282);
-	--accent-foreground: oklch(100% 0 0);
+	--accent: oklch(86.17% 0.1643 94.64);
+	--accent-foreground: oklch(0% 0 0);
 	--editing: oklch(55.8% 0.185 282);
 	--editing-muted: oklch(from var(--editing) l c h / 0.1);
 	--editing-foreground: oklch(100% 0 0);
+
+	/* Main action color, such as for primary buttons: your choice, such as the foreground or a brand color. */
+	--main-color: oklch(39.1% 0.0508 225.51);
+	/* Text color used on the main color. */
+	--main-color-foreground: oklch(100% 0 0);
 }
 
 /* Color set 3: color set 1 inverted, white on black, for sections that stand out. Muted is a dark
 grey, muted foreground a light grey, and accent and editing turn a lighter purple to keep their
 contrast. */
 .ew-colorset-3 {
-	--background: oklch(0% 0 0);
+	--background: oklch(39.1% 0.0508 225.51);
 	--foreground: oklch(100% 0 0);
-	--muted: oklch(20% 0 0);
-	--stroke: oklch(32% 0 0);
+	--muted: rgb(56, 95, 110);
+	--stroke: oklch(25% 0 0);
 	--muted-foreground: oklch(72% 0 0);
-	--accent: oklch(75% 0.13 282);
-	--accent-foreground: var(--background);
+	--accent: oklch(86.17% 0.1643 94.64);
+	--accent-foreground: oklch(0% 0 0);
 	--editing: oklch(75% 0.13 282);
 	--editing-muted: oklch(from var(--editing) l c h / 0.25);
 	--editing-foreground: var(--background);
+
+	/* Main action color, such as for primary buttons: your choice, such as the foreground or a brand color. */
+	--main-color: oklch(100% 0 0);
+	/* Text color used on the main color. */
+	--main-color-foreground: oklch(0% 0 0);
 }
 
 /* An accent surface, such as a boxed accent item, fills with the accent of its color set. Its children
@@ -116,6 +203,8 @@ keeps the pair in --ew-surface*, since the children can't redefine tokens from t
 	--muted-foreground: var(--ew-surface-foreground);
 	--accent: var(--ew-surface-foreground);
 	--accent-foreground: var(--ew-surface);
+	--main-color: var(--ew-surface-foreground);
+	--main-color-foreground: var(--ew-surface);
 	--editing: var(--ew-surface-foreground);
 	--editing-muted: oklch(from var(--editing) l c h / 0.25);
 	--editing-foreground: var(--ew-surface);
@@ -276,8 +365,8 @@ Svedit's own frame style. */
 
 /* Website fonts */
 @theme {
-	--font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-	--font-serif: 'Libertinos Serif Display', ui-serif, Georgia, serif;
+	--font-sans: 'Trocchi', 'Inter', ui-sans-serif, system-ui, sans-serif;
+	--font-serif: 'Rawline', 'Libertinos Serif Display', ui-serif, Georgia, serif;
 	--font-mono:
 		'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 		'Courier New', monospace;
@@ -316,22 +405,22 @@ Svedit's own frame style. */
 /* Body text uses regular weight and a consistent 1.5 line height. */
 /* Small paragraphs and listing descriptions */
 @utility body-sm {
-	@apply font-sans text-sm leading-normal font-normal text-pretty;
+	@apply font-serif text-sm leading-normal font-normal text-pretty;
 }
 
 /* Standard paragraphs */
 @utility body-base {
-	@apply font-sans text-base leading-normal font-normal text-pretty;
+	@apply font-serif text-base leading-normal font-normal text-pretty;
 }
 
 /* Large paragraphs */
 @utility body-lg {
-	@apply font-sans text-lg leading-normal font-normal text-pretty;
+	@apply font-serif text-lg leading-normal font-normal text-pretty;
 }
 
 /* Introductory paragraphs */
 @utility body-xl {
-	@apply font-sans text-xl leading-normal font-normal text-pretty lg:text-2xl;
+	@apply font-serif text-xl leading-normal font-normal text-pretty lg:text-2xl;
 }
 
 /* Vertical block spacing */
@@ -447,7 +536,7 @@ Svedit's own frame style. */
 
 /* Tooltips share the editor surface and stay above scrollable toolbars. */
 .ew-tooltip {
-	@apply fixed inset-auto m-0 max-w-[calc(100vw-1rem)] items-center gap-2 rounded-[min(0.75rem,var(--button-border-radius))] border border-(--stroke) bg-(--background) px-2 py-1.5 font-sans text-[0.8125rem] leading-4 font-normal text-(--foreground);
+	@apply fixed inset-auto m-0 max-w-[calc(100vw-1rem)] items-center gap-2 rounded-[min(0.75rem,var(--button-border-radius))] border border-(--stroke) bg-(--background) px-2 py-1.5 font-serif text-[0.8125rem] leading-4 font-normal text-(--foreground);
 }
 
 .ew-tooltip:popover-open {
@@ -455,7 +544,7 @@ Svedit's own frame style. */
 }
 
 .ew-shortcut-key {
-	@apply inline-flex min-h-5 min-w-5 items-center justify-center rounded border border-(--stroke) bg-(--muted) px-1 font-sans text-xs leading-4 text-(--foreground);
+	@apply inline-flex min-h-5 min-w-5 items-center justify-center rounded border border-(--stroke) bg-(--muted) px-1 font-serif text-xs leading-4 text-(--foreground);
 }
 
 .ew-shortcut-alternatives {
