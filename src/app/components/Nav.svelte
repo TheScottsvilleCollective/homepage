@@ -12,13 +12,7 @@
 
 	const svedit = get_svedit_context();
 	let node: Nodes['nav'] = $derived(svedit.session.get(path));
-	let middle_item_ids = $derived(node.middle_items.nodes);
 	let mobile_nav_media_path = $derived(find_nav_item_path((item) => item.type === 'nav_media'));
-	let mobile_nav_cta_path = $derived(
-		find_nav_item_path(
-			(item) => item.type === 'nav_button' && ['primary', 'primary-accent'].includes(item.layout)
-		)
-	);
 	let mobile_nav_open = $state(false);
 
 	/** The path of the first nav item that passes the test, searching start to end. */
@@ -108,9 +102,6 @@
 			<div class="flex-1"></div>
 			<div class="flex items-center gap-2">
 				<LanguageSwitcher />
-				{#if mobile_nav_cta_path}
-					<NavButton path={mobile_nav_cta_path} />
-				{/if}
 				<button
 					class="inline-flex size-9 shrink-0 items-center justify-center rounded-(--button-border-radius) border-0 bg-transparent p-0 text-(--foreground) transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--editing) enabled:cursor-pointer enabled:hover:bg-(--muted) enabled:active:bg-(--foreground)/10 disabled:cursor-default disabled:opacity-40"
 					onclick={() => (mobile_nav_open = !mobile_nav_open)}
@@ -138,18 +129,28 @@
 			</button>
 
 			<nav class="flex flex-col gap-1 px-5 pt-20 pb-5 sm:px-7">
-				{#each middle_item_ids as _node_id, index (index)}
-					{@const item = svedit.session.get([...path, 'middle_items', index])}
-					{#if item.type === 'nav_link'}
-						<a
-							href={item.href || '#'}
-							target={item.target !== '_self' ? item.target : undefined}
-							class="flex min-h-11 items-center py-2 text-3xl leading-tight font-normal wrap-anywhere text-(--foreground) transition-colors hover:text-(--muted-foreground) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--editing) active:text-(--muted-foreground)"
-							onclick={() => (mobile_nav_open = false)}
-						>
-							{item.label?.content || ''}
-						</a>
-					{/if}
+				{#each ['start_items', 'middle_items', 'end_items'] as item_property_name (item_property_name)}
+					{@const items = node?.[item_property_name]?.nodes || []}
+					{#each items as _node_id, index (index)}
+						{@const item = svedit.session.get([...path, item_property_name, index])}
+						{#if item?.type === 'nav_link'}
+							<a
+								href={item.href || '#'}
+								target={item.target !== '_self' ? item.target : undefined}
+								class="flex min-h-11 items-center py-2 text-3xl leading-tight font-normal wrap-anywhere text-(--foreground) transition-colors hover:text-(--muted-foreground) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--editing) active:text-(--muted-foreground)"
+								onclick={() => (mobile_nav_open = false)}
+							>
+								{item.label?.content || ''}
+							</a>
+						{:else if item?.type === 'nav_button'}
+							<div class="py-1.5">
+								<NavButton
+									path={[...path, item_property_name, index]}
+									onclick={() => (mobile_nav_open = false)}
+								/>
+							</div>
+						{/if}
+					{/each}
 				{/each}
 			</nav>
 		</div>

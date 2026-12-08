@@ -5,7 +5,7 @@
 	import { Node, TextProperty } from 'svedit';
 	const svedit = get_svedit_context();
 
-	let { path }: { path: DocumentPath } = $props();
+	let { path, onclick }: { path: DocumentPath; onclick?: () => void } = $props();
 	let node: Nodes['nav_button'] = $derived(svedit.session.get(path));
 	let render_as_link = $derived(!svedit.editable && node.href);
 	let layout = $derived(node.layout || 'primary');
@@ -14,10 +14,13 @@
 <!-- Two layers, as in Button: the outer element is the click and hover target and never moves, and
 the inner face draws the button, ignoring the pointer while viewing. -->
 {#snippet face(fill: string, hover: string)}
+	<!-- In view mode the element is an anchor, so the click handler is interactive; in editing mode onclick is unset. -->
+	<!-- svelte-ignore a11y_no_static_element_interactions -->
 	<svelte:element
 		this={render_as_link ? 'a' : 'div'}
 		href={render_as_link ? node.href : undefined}
 		target={render_as_link && node.target !== '_self' ? node.target : undefined}
+		{onclick}
 		class="group/button inline-flex max-w-full rounded-(--button-border-radius) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--editing) {render_as_link
 			? 'cursor-pointer'
 			: ''}"
