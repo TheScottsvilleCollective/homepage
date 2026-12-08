@@ -116,6 +116,9 @@
 another set, and everything inside follows its tokens. */
 :root,
 .ew-colorset-1 {
+	/* The theme is light-only, so say so: this opts the page out of UA color reinterpretation,
+	such as Chrome's auto-dark, which skips localhost but applies to hosted domains. */
+	color-scheme: light;
 	/* Main page background color. */
 	--background: oklch(100% 0 0);
 	/* Main text and foreground color. */
@@ -129,7 +132,7 @@ another set, and everything inside follows its tokens. */
 	/* Accent for accented actions and highlights: your choice, such as the foreground or a brand color. */
 	--accent: oklch(86.17% 0.1643 94.64);
 	/* Text color used on the accent color. */
-	--accent-foreground: var(0% 0 0);
+	--accent-foreground: oklch(0% 0 0);
 
 	/* Main action color, such as for primary buttons: your choice, such as the foreground or a brand color. */
 	--main-color: oklch(39.1% 0.0508 225.51);
